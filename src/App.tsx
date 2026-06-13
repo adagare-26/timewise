@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -142,12 +141,6 @@ function saveSettingsToStore(s: Settings) {
 type View = "dashboard" | "tracker" | "history" | "detail" | "settings"
 
 /* ───────── default state ───────── */
-
-const DEFAULT_SETTINGS: Settings = {
-  currency: "€",
-  defaultRate: 50,
-  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-}
 
 /* ───────── App ───────── */
 
@@ -886,7 +879,7 @@ function SettingsView({
         <CardContent className="space-y-4 py-5 px-5">
           <div className="text-left">
             <label className="text-xs text-muted-foreground font-medium">Currency</label>
-            <Select value={currency} onValueChange={setCurrency}>
+            <Select value={currency} onValueChange={(v) => v !== null && setCurrency(v)}>
               <SelectTrigger className="mt-1 w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -916,7 +909,7 @@ function SettingsView({
 
           <div className="text-left">
             <label className="text-xs text-muted-foreground font-medium">Timezone</label>
-            <Select value={timezone} onValueChange={setTimezone}>
+            <Select value={timezone} onValueChange={(v) => v !== null && setTimezone(v)}>
               <SelectTrigger className="mt-1 w-full">
                 <SelectValue />
               </SelectTrigger>
